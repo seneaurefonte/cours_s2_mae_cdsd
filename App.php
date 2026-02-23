@@ -35,8 +35,19 @@ function main():void {
 
             case '3':
                 # code...
+             
+                 $tel=saisieChaine("Entrer le telephone");
+                 $statuts= getStatuts();
+                 $statut= selectStatut($statuts);
+                 $demandesUnClient=rechercherDemandesParClientEtStatut($tel,$statut);
+                 if (count($demandesUnClient)>0) {
+                       echo "Information du client\n";
+                       afficheClient($demandesUnClient[0]["client"]);
+                       afficheDemandes($demandesUnClient);
+                  }else{
+                      echo "Aun client ne correspond a ce numero\n";
+                  }
                 break;
-               
 
             case '4':
 

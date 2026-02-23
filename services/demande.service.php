@@ -50,6 +50,9 @@ $demandes = [
     ]
 
 ];
+$statuts=[
+   "ACCEPTER","ENATTENTE","REJETER"
+];
 
 
 /**
@@ -62,6 +65,23 @@ function rechercherDemandeParClient(string $tel):array{
    $demandesUnClient=[];
    foreach ($demandes as  $demande) {
       if ($demande['client']['tel']==$tel) {
+       $demandesUnClient[]=$demande;
+      }
+   }
+   return $demandesUnClient;
+}
+
+function getStatuts():array
+{
+    global $statuts;
+    return $statuts;
+}
+
+function rechercherDemandesParClientEtStatut(string $tel,string $statut):array{
+   global $demandes;
+   $demandesUnClient=[];
+   foreach ($demandes as  $demande) {
+      if ($demande['client']['tel']==$tel && $demande['statut']==$statut ) {
        $demandesUnClient[]=$demande;
       }
    }
